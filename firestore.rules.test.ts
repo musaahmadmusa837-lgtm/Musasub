@@ -1,0 +1,97 @@
+/**
+ * Adversarial Security Test Specification ("Dirty Dozen") for Musasub Data Firestore Rules.
+ * Run against Firebase Emulator Suite (`@firebase/rules-unit-testing`) when validating locally.
+ */
+export const DIRTY_DOZEN_SECURITY_CASES = [
+  {
+    name: 'Cross-user wallet read denied',
+    actor: { uid: 'user_b', email: 'b@example.com', email_verified: true },
+    path: '/users/user_a/wallet/summary',
+    operation: 'get',
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: 'Cross-user transaction list denied',
+    actor: { uid: 'user_b', email: 'b@example.com', email_verified: true },
+    path: '/users/user_a/transactions',
+    operation: 'list',
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: 'Identity spoofing in transaction payload denied',
+    actor: { uid: 'user_a', email: 'a@example.com', email_verified: true },
+    path: '/users/user_a/transactions/tx_01',
+    operation: 'create',
+    payload: { uid: 'user_b', id: 'tx_01', amount: 1000 },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: 'Shadow field injection on profile denied',
+    actor: { uid: 'user_a', email: 'a@example.com', email_verified: true },
+    path: '/users/user_a/private/profile',
+    operation: 'create',
+    payload: { uid: 'user_a', isAdmin: true },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: 'Unverified email spoofing denied',
+    actor: { uid: 'attacker', email: 'musaahmadmusa837@gmail.com', email_verified: false },
+    path: '/users/user_a/wallet/summary',
+    operation: 'get',
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: 'Negative wallet balance update denied',
+    actor: { uid: 'user_a', email: 'a@example.com', email_verified: true },
+    path: '/users/user_a/wallet/summary',
+    operation: 'update',
+    payload: { balance: -5000 },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: 'Terminal transaction modification denied',
+    actor: { uid: 'user_a', email: 'a@example.com', email_verified: true },
+    path: '/users/user_a/transactions/tx_success',
+    operation: 'update',
+    payload: { status: 'pending' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: 'Transaction deletion denied',
+    actor: { uid: 'user_a', email: 'a@example.com', email_verified: true },
+    path: '/users/user_a/transactions/tx_success',
+    operation: 'delete',
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: 'Oversized document ID poisoning denied',
+    actor: { uid: 'user_a', email: 'a@example.com', email_verified: true },
+    path: `/users/user_a/transactions/${'x'.repeat(200)}`,
+    operation: 'create',
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: 'Client-forged timestamp denied',
+    actor: { uid: 'user_a', email: 'a@example.com', email_verified: true },
+    path: '/users/user_a/transactions/tx_02',
+    operation: 'create',
+    payload: { createdAt: '2020-01-01T00:00:00Z' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: 'Admin collection self-escalation denied',
+    actor: { uid: 'user_a', email: 'a@example.com', email_verified: true },
+    path: '/admins/user_a',
+    operation: 'create',
+    payload: { uid: 'user_a', role: 'admin' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: 'Type poisoning on private profile update denied',
+    actor: { uid: 'user_a', email: 'a@example.com', email_verified: true },
+    path: '/users/user_a/private/profile',
+    operation: 'update',
+    payload: { pinSet: 'yes' },
+    expected: 'PERMISSION_DENIED',
+  },
+] as const;

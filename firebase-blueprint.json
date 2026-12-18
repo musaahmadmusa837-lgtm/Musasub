@@ -1,0 +1,426 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Core user account identity and referral metadata.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "referralCode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 20,
+          "pattern": "^[A-Z0-9_\\-]+$"
+        },
+        "referredBy": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "kycTier": {
+          "type": "string",
+          "enum": ["Tier 1", "Tier 2", "Tier 3"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "referralCode", "kycTier", "createdAt", "updatedAt"]
+    },
+    "UserPrivateProfile": {
+      "title": "UserPrivateProfile",
+      "description": "Isolated PII, KYC details, virtual bank accounts, and PIN/biometric security settings.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "fullName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "pinHash": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "pinSet": {
+          "type": "boolean"
+        },
+        "biometricEnabled": {
+          "type": "boolean"
+        },
+        "kycStatus": {
+          "type": "string",
+          "enum": ["Unverified", "Pending", "Verified"]
+        },
+        "kycDocType": {
+          "type": "string",
+          "enum": ["None", "NIN", "BVN", "Drivers License"]
+        },
+        "kycLast4": {
+          "type": "string",
+          "maxLength": 4
+        },
+        "virtualAccountNumber": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "virtualBankName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "virtualAccountName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "secondaryAccountNumber": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "secondaryBankName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "phone",
+        "fullName",
+        "pinHash",
+        "pinSet",
+        "biometricEnabled",
+        "kycStatus",
+        "kycDocType",
+        "kycLast4",
+        "virtualAccountNumber",
+        "virtualBankName",
+        "virtualAccountName",
+        "secondaryAccountNumber",
+        "secondaryBankName",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WalletSummary": {
+      "title": "WalletSummary",
+      "description": "User NGN wallet and referral bonus balances.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "balance": {
+          "type": "number"
+        },
+        "bonusBalance": {
+          "type": "number"
+        },
+        "totalFunded": {
+          "type": "number"
+        },
+        "totalSpent": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["NGN"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "balance", "bonusBalance", "totalFunded", "totalSpent", "currency", "createdAt", "updatedAt"]
+    },
+    "TransactionRecord": {
+      "title": "TransactionRecord",
+      "description": "Immutable financial ledger record for data, airtime, bills, and wallet funding.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "data",
+            "airtime",
+            "cable",
+            "electricity",
+            "exam",
+            "airtime_to_cash",
+            "bulk_sms",
+            "funding",
+            "referral_bonus"
+          ]
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "provider": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "planName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "recipient": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "customerName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "amount": {
+          "type": "number"
+        },
+        "discount": {
+          "type": "number"
+        },
+        "netAmount": {
+          "type": "number"
+        },
+        "balanceBefore": {
+          "type": "number"
+        },
+        "balanceAfter": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "success", "failed"]
+        },
+        "reference": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "tokenOrPin": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "uid",
+        "type",
+        "category",
+        "provider",
+        "planName",
+        "recipient",
+        "customerName",
+        "amount",
+        "discount",
+        "netAmount",
+        "balanceBefore",
+        "balanceAfter",
+        "status",
+        "reference",
+        "tokenOrPin",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "User-scoped account, transaction, and security notification.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 280
+        },
+        "category": {
+          "type": "string",
+          "enum": ["transaction", "wallet", "security", "promo"]
+        },
+        "read": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "uid", "title", "message", "category", "read", "createdAt", "updatedAt"]
+    },
+    "ReferralRecord": {
+      "title": "ReferralRecord",
+      "description": "Referral invite and commission record.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "referredName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "referredMaskedContact": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "commissionEarned": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "pending"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "uid",
+        "referredName",
+        "referredMaskedContact",
+        "commissionEarned",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Explicit admin allowlist entry.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "User account header document"
+    },
+    "/users/{userId}/private/profile": {
+      "schema": { "$ref": "#/entities/UserPrivateProfile" },
+      "description": "Owner-only PII, KYC status, virtual bank accounts, and PIN hash"
+    },
+    "/users/{userId}/wallet/summary": {
+      "schema": { "$ref": "#/entities/WalletSummary" },
+      "description": "Owner-only NGN wallet and bonus balance summary"
+    },
+    "/users/{userId}/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/TransactionRecord" },
+      "description": "User transaction ledger for VTU purchases, bills, and wallet funding"
+    },
+    "/users/{userId}/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "User alerts and receipts notifications"
+    },
+    "/users/{userId}/referrals/{refId}": {
+      "schema": { "$ref": "#/entities/ReferralRecord" },
+      "description": "Referral earnings and invited friends list"
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin role membership documents"
+    }
+  }
+}

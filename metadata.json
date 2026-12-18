@@ -1,0 +1,6 @@
+{
+  "name": "Musasub Data",
+  "description": "Fast, secure Nigerian VTU & Bills Payment platform for SME & gifting data bundles, airtime, Cable TV, electricity tokens, and exam pins.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
